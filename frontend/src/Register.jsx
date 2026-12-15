@@ -1,7 +1,9 @@
-
 import { useState } from "react";
 
-const API_URL = "http://localhost:5001/api/auth";
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "https://shopease-q4ec.onrender.com";
+
+const API_URL = `${API_BASE_URL}/api/auth`;
 
 function Register({ onRegister, onClose, onSwitchToLogin }) {
   const [name, setName] = useState("");
@@ -31,7 +33,7 @@ function Register({ onRegister, onClose, onSwitchToLogin }) {
       onRegister(data);
       onClose();
     } catch (err) {
-      setError(err.message || "Unable to connect to server");
+      setError(err.message || "Unable to connect to ShopEase server");
     } finally {
       setLoading(false);
     }

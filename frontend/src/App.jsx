@@ -6,8 +6,8 @@ import Register from "./Register";
 import AdminDashboard from "./AdminDashboard";
 import "./App.css";
 
-const API_URL = "http://localhost:5001/api/products";
-const ORDERS_API_URL = "http://localhost:5001/api/orders";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/products`;
+const ORDERS_API_URL = `${import.meta.env.VITE_API_URL}/api/orders`;
 
 const categories = [
   "All Products", "Fashion", "Electronics", "Home", "Beauty",
@@ -146,9 +146,7 @@ function App() {
       setProducts(formattedProducts);
     } catch (err) {
       console.error("ShopEase Product Fetch Error:", err);
-      setError(
-        "Unable to connect to ShopEase server. Please check whether the backend is running on port 5001."
-      );
+      setError("Unable to connect to ShopEase server. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -325,7 +323,6 @@ function App() {
     setCheckoutOpen(true);
   }
 
-  // REAL ORDER API
   async function handlePlaceOrder(order) {
     if (placingOrder) return;
 
@@ -398,7 +395,6 @@ function App() {
     });
   }
 
-  // ADMIN DASHBOARD
   if (user?.role === "admin") {
     return (
       <AdminDashboard
@@ -408,7 +404,6 @@ function App() {
     );
   }
 
-  // CHECKOUT
   if (checkoutOpen) {
     return (
       <Checkout
@@ -426,14 +421,12 @@ function App() {
 
   return (
     <div className="app">
-
       <div className="announcement">
         FREE DELIVERY ON ORDERS ABOVE ₹999
         <span> | </span>
         USE CODE SHOP10 FOR 10% OFF
       </div>
 
-      {/* NAVBAR */}
       <header className="navbar">
         <button
           className="mobile-menu-btn"
@@ -472,17 +465,10 @@ function App() {
             </div>
           ) : (
             <div className="user-actions">
-              <button
-                className="auth-nav-btn"
-                onClick={() => setAuthView("login")}
-              >
+              <button className="auth-nav-btn" onClick={() => setAuthView("login")}>
                 Login
               </button>
-
-              <button
-                className="auth-nav-btn"
-                onClick={() => setAuthView("register")}
-              >
+              <button className="auth-nav-btn" onClick={() => setAuthView("register")}>
                 Register
               </button>
             </div>
@@ -493,7 +479,6 @@ function App() {
             onClick={() => {
               setWishlistOnly(!wishlistOnly);
               setActiveCategory("All Products");
-
               document.getElementById("products")?.scrollIntoView({
                 behavior: "smooth",
               });
@@ -513,29 +498,24 @@ function App() {
         </div>
       </header>
 
-      {/* HERO */}
       <section className="hero">
         <div className="hero-content">
           <p className="eyebrow">THE EVERYDAY COLLECTION</p>
-
           <h1>
             Find your
             <br />
             <em>everyday</em> essentials.
           </h1>
-
           <p className="hero-description">
             Discover thoughtful picks for your lifestyle.
             From fashion to technology, everything you love in one place.
           </p>
-
           <button
             className="primary-btn"
             onClick={() => selectCategory("All Products")}
           >
             EXPLORE COLLECTION <span>↗</span>
           </button>
-
           <p className="hero-note">
             <span>✧</span> Thoughtfully selected for your everyday life.
           </p>
@@ -546,7 +526,6 @@ function App() {
             src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400"
             alt="ShopEase collection"
           />
-
           <div className="hero-image-label">
             <span>CURATED FOR YOU</span>
             <strong>Style meets everyday living.</strong>
@@ -554,7 +533,6 @@ function App() {
         </div>
       </section>
 
-      {/* BENEFITS */}
       <section className="benefits">
         <div>
           <span>✧</span>
@@ -574,18 +552,13 @@ function App() {
         </div>
       </section>
 
-      {/* COLLECTIONS */}
       <section className="collections">
         <div className="section-heading">
           <div>
             <p className="eyebrow">EXPLORE SHOPEASE</p>
             <h2>Shop by category</h2>
           </div>
-
-          <button
-            className="text-link"
-            onClick={() => selectCategory("All Products")}
-          >
+          <button className="text-link" onClick={() => selectCategory("All Products")}>
             View everything ↗
           </button>
         </div>
@@ -605,7 +578,6 @@ function App() {
         </div>
       </section>
 
-      {/* EDITORIAL */}
       <section className="editorial">
         <div className="editorial-image">
           <img
@@ -613,33 +585,25 @@ function App() {
             alt="ShopEase store"
           />
         </div>
-
         <div className="editorial-content">
           <p className="eyebrow">A BETTER WAY TO SHOP</p>
           <h2>Good finds.<br /><em>Great everyday.</em></h2>
-
           <p>
             Explore a thoughtfully curated collection of products
             designed to make everyday life a little better.
           </p>
-
-          <button
-            className="primary-btn"
-            onClick={() => selectCategory("All Products")}
-          >
+          <button className="primary-btn" onClick={() => selectCategory("All Products")}>
             DISCOVER MORE ↗
           </button>
         </div>
       </section>
 
-      {/* PRODUCTS */}
       <section className="products-section" id="products">
         <div className="section-heading">
           <div>
             <p className="eyebrow">
               {wishlistOnly ? "YOUR SAVED COLLECTION" : "OUR COLLECTION"}
             </p>
-
             <h2>
               {wishlistOnly
                 ? "Your wishlist"
@@ -647,7 +611,6 @@ function App() {
                   ? "Explore our products"
                   : activeCategory}
             </h2>
-
             <p className="product-count">
               {loading
                 ? "Loading products..."
@@ -668,7 +631,6 @@ function App() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-
           <select value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="featured">Featured</option>
             <option value="low">Price: Low to High</option>
@@ -719,15 +681,9 @@ function App() {
                   }}
                 >
                   <img src={product.image} alt={product.name} loading="lazy" />
-
-                  {product.tag && (
-                    <span className="product-tag">{product.tag}</span>
-                  )}
-
+                  {product.tag && <span className="product-tag">{product.tag}</span>}
                   <button
-                    className={`wishlist-btn ${
-                      wishlist.includes(product.id) ? "liked" : ""
-                    }`}
+                    className={`wishlist-btn ${wishlist.includes(product.id) ? "liked" : ""}`}
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleWishlist(product.id);
@@ -741,18 +697,13 @@ function App() {
                 <div className="product-info">
                   <p className="product-category">{product.category}</p>
                   <h3 onClick={() => openProduct(product)}>{product.name}</h3>
-
                   <div className="product-rating">
                     <span>★</span> {product.rating}
                   </div>
-
                   <div className="product-price">
                     <strong>{formatPrice(product.price)}</strong>
-                    {product.oldPrice > 0 && (
-                      <del>{formatPrice(product.oldPrice)}</del>
-                    )}
+                    {product.oldPrice > 0 && <del>{formatPrice(product.oldPrice)}</del>}
                   </div>
-
                   <button
                     className="add-btn"
                     disabled={product.stock <= 0}
@@ -776,12 +727,10 @@ function App() {
         )}
       </section>
 
-      {/* NEWSLETTER */}
       <section className="newsletter">
         <p className="eyebrow">STAY IN THE LOOP</p>
         <h2>A little something <em>good</em> in your inbox.</h2>
         <p>Get updates on new collections and exclusive offers.</p>
-
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -789,16 +738,11 @@ function App() {
             e.target.reset();
           }}
         >
-          <input
-            type="email"
-            placeholder="Enter your email address"
-            required
-          />
+          <input type="email" placeholder="Enter your email address" required />
           <button type="submit">SUBSCRIBE ↗</button>
         </form>
       </section>
 
-      {/* FOOTER */}
       <footer className="footer">
         <div className="footer-main">
           <div className="footer-brand">
@@ -812,7 +756,6 @@ function App() {
             >
               shop<span>ease.</span>
             </a>
-
             <p>
               Discover everyday essentials, thoughtful finds
               and products that make life better.
@@ -849,42 +792,27 @@ function App() {
         </div>
       </footer>
 
-      {/* PRODUCT DETAILS MODAL */}
       {selectedProduct && (
-        <div
-          className="modal-overlay"
-          onClick={() => setSelectedProduct(null)}
-        >
-          <div
-            className="product-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              className="modal-close"
-              onClick={() => setSelectedProduct(null)}
-            >
+        <div className="modal-overlay" onClick={() => setSelectedProduct(null)}>
+          <div className="product-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelectedProduct(null)}>
               ×
             </button>
-
             <div className="modal-image">
               <img src={selectedProduct.image} alt={selectedProduct.name} />
             </div>
-
             <div className="modal-details">
               <p className="eyebrow">{selectedProduct.category}</p>
               <h2>{selectedProduct.name}</h2>
-
               <div className="product-rating">
                 ★ {selectedProduct.rating} / 5
               </div>
-
               <div className="product-price modal-price">
                 <strong>{formatPrice(selectedProduct.price)}</strong>
                 {selectedProduct.oldPrice > 0 && (
                   <del>{formatPrice(selectedProduct.oldPrice)}</del>
                 )}
               </div>
-
               <p>{selectedProduct.description}</p>
 
               {selectedProduct.colors?.length > 0 && (
@@ -926,17 +854,13 @@ function App() {
                   ? `${selectedProduct.stock} items available`
                   : "Currently unavailable"}
               </p>
-
               <button
                 className="primary-btn modal-add"
                 disabled={selectedProduct.stock <= 0}
-                onClick={() =>
-                  addToCart(selectedProduct, selectedSize, selectedColor)
-                }
+                onClick={() => addToCart(selectedProduct, selectedSize, selectedColor)}
               >
                 ADD TO BAG — {formatPrice(selectedProduct.price)}
               </button>
-
               <p className="delivery-note">
                 ✓ Secure shopping<br />
                 ✓ Easy returns<br />
@@ -947,22 +871,14 @@ function App() {
         </div>
       )}
 
-      {/* CART DRAWER */}
       {cartOpen && (
-        <div
-          className="cart-overlay"
-          onClick={() => setCartOpen(false)}
-        >
-          <aside
-            className="cart-drawer"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="cart-overlay" onClick={() => setCartOpen(false)}>
+          <aside className="cart-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="cart-header">
               <div>
                 <p className="eyebrow">YOUR SELECTION</p>
                 <h2>Shopping bag ({cartCount})</h2>
               </div>
-
               <button onClick={() => setCartOpen(false)}>×</button>
             </div>
 
@@ -971,11 +887,7 @@ function App() {
                 <span>♧</span>
                 <h3>Your bag is waiting.</h3>
                 <p>Discover something you'll love.</p>
-
-                <button
-                  className="primary-btn"
-                  onClick={() => setCartOpen(false)}
-                >
+                <button className="primary-btn" onClick={() => setCartOpen(false)}>
                   CONTINUE SHOPPING
                 </button>
               </div>
@@ -988,44 +900,29 @@ function App() {
                       key={`${item.id}-${item.selectedSize}-${item.selectedColor}`}
                     >
                       <img src={item.image} alt={item.name} />
-
                       <div className="cart-item-info">
                         <h4>{item.name}</h4>
                         <p>{item.selectedColor} {item.selectedSize}</p>
                         <strong>{formatPrice(item.price)}</strong>
-
                         <div className="quantity-control">
                           <button
                             onClick={() =>
-                              changeQuantity(
-                                item.id,
-                                item.selectedSize,
-                                item.selectedColor,
-                                -1
-                              )
+                              changeQuantity(item.id, item.selectedSize, item.selectedColor, -1)
                             }
                           >
                             −
                           </button>
-
                           <span>{item.quantity}</span>
-
                           <button
                             disabled={item.quantity >= item.stock}
                             onClick={() =>
-                              changeQuantity(
-                                item.id,
-                                item.selectedSize,
-                                item.selectedColor,
-                                1
-                              )
+                              changeQuantity(item.id, item.selectedSize, item.selectedColor, 1)
                             }
                           >
                             +
                           </button>
                         </div>
                       </div>
-
                       <button
                         className="remove-item"
                         onClick={() =>
@@ -1056,7 +953,6 @@ function App() {
                       setCouponApplied(false);
                     }}
                   />
-
                   <button onClick={applyCoupon}>APPLY</button>
                 </div>
 
@@ -1065,21 +961,16 @@ function App() {
                     <span>Subtotal</span>
                     <strong>{formatPrice(subtotal)}</strong>
                   </div>
-
                   <div>
                     <span>Delivery</span>
-                    <strong>
-                      {delivery === 0 ? "FREE" : formatPrice(delivery)}
-                    </strong>
+                    <strong>{delivery === 0 ? "FREE" : formatPrice(delivery)}</strong>
                   </div>
-
                   {couponApplied && (
                     <div>
                       <span>Discount</span>
                       <strong>-{formatPrice(discount)}</strong>
                     </div>
                   )}
-
                   <div className="total-row">
                     <span>Total</span>
                     <strong>{formatPrice(grandTotal)}</strong>
@@ -1089,17 +980,13 @@ function App() {
                 <button className="checkout-btn" onClick={checkout}>
                   PROCEED TO CHECKOUT ↗
                 </button>
-
-                <p className="secure-note">
-                  Secure checkout · Easy returns
-                </p>
+                <p className="secure-note">Secure checkout · Easy returns</p>
               </>
             )}
           </aside>
         </div>
       )}
 
-      {/* LOGIN */}
       {authView === "login" && (
         <Login
           onLogin={handleLogin}
@@ -1108,7 +995,6 @@ function App() {
         />
       )}
 
-      {/* REGISTER */}
       {authView === "register" && (
         <Register
           onRegister={handleRegister}
@@ -1117,7 +1003,6 @@ function App() {
         />
       )}
 
-      {/* FLOATING CART */}
       <button
         className="floating-cart"
         onClick={() => setCartOpen(true)}
@@ -1125,7 +1010,6 @@ function App() {
       >
         ♧ <span>{cartCount}</span>
       </button>
-
     </div>
   );
 }
